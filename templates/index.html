@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Profile Card Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>User Profile Card Generator</h1>
+
+        <form id="profileForm">
+
+            <input
+                type="text"
+                id="name"
+                placeholder="Enter Name"
+                required
+            >
+
+            <textarea
+                id="bio"
+                placeholder="Enter Bio"
+                required
+            ></textarea>
+
+            <input
+                type="text"
+                id="image"
+                placeholder="Enter Image URL"
+                required
+            >
+
+            <button type="submit">
+                Generate Profile
+            </button>
+
+        </form>
+
+        <div id="profileCard"></div>
+
+    </div>
+
+<script>
+
+document.getElementById("profileForm")
+.addEventListener("submit", async function(e){
+
+    e.preventDefault();
+
+    const name = document.getElementById("name").value;
+    const bio = document.getElementById("bio").value;
+    const image = document.getElementById("image").value;
+
+    const response = await fetch("/create-profile", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            name,
+            bio,
+            image
+        })
+    });
+
+    const data = await response.json();
+
+    document.getElementById("profileCard").innerHTML = `
+        <div class="card">
+            <img src="${data.image}" alt="Profile Image">
+            <h2>${data.name}</h2>
+            <p>${data.bio}</p>
+        </div>
+    `;
+});
+
+</script>
+
+</body>
+</html>
